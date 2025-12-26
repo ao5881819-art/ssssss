@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أدوات تحليل وتقييم المحتوى</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  font-family:'Cairo',sans-serif;
+  background:#000; /* أسود */
+  color:#3498db; /* أزرق فاتح */
+  padding:20px;
+}
+.container{max-width:950px;margin:auto}
+h1{text-align:center;margin-bottom:40px;color:#3498db;text-shadow:0 0 6px #2980b9;}
+.tool-card{
+  background:#111;
+  padding:25px;
+  border-radius:15px;
+  margin-bottom:30px;
+  box-shadow:0 4px 15px rgba(52,152,219,0.3);
+  transition:0.3s;
+}
+.tool-card:hover{
+  transform: translateY(-3px);
+  box-shadow:0 8px 25px rgba(52,152,219,0.5);
+}
+textarea{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:none;
+  background:#1a1a1a;
+  color:#3498db;
+  margin-top:10px;
+  font-size:15px;
+}
+button{
+  margin-top:12px;
+  padding:12px 25px;
+  background:#3498db;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+}
+button:hover{
+  background:#2980b9;
+  box-shadow:0 0 15px #3498db;
+}
+.result{
+  margin-top:15px;
+  padding:15px;
+  background:#1a1a1a;
+  border-radius:10px;
+  display:none;
+  line-height:1.7;
+  color:#3498db;
+  animation: glow 1.5s ease-in-out;
+}
+@keyframes glow{
+  0%{box-shadow:0 0 0 #3498db;}
+  50%{box-shadow:0 0 10px #3498db;}
+  100%{box-shadow:0 0 0 #3498db;}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>📊 أدوات تحليل وتقييم المحتوى</h1>
+
+<!-- تقييم الجودة -->
+<div class="tool-card">
+<h2>🔍 تقييم جودة المحتوى</h2>
+<textarea id="qualityInput" rows="4" placeholder="اكتب المحتوى هنا"></textarea>
+<button onclick="qualityCheck()">تحليل المحتوى</button>
+<div id="qualityResult" class="result"></div>
+</div>
+
+<!-- قرار النشر -->
+<div class="tool-card">
+<h2>⚠️ قرار النشر</h2>
+<textarea id="publishInput" rows="3" placeholder="اكتب المحتوى هنا"></textarea>
+<button onclick="publishDecision()">اعرف القرار</button>
+<div id="publishResult" class="result"></div>
+</div>
+
+<!-- خطر الحظر -->
+<div class="tool-card">
+<h2>🛑 مؤشر خطر الحظر</h2>
+<textarea id="banInput" rows="3" placeholder="اكتب المحتوى هنا"></textarea>
+<button onclick="banRisk()">تحليل الخطر</button>
+<div id="banResult" class="result"></div>
+</div>
+
+<!-- جاهزية المحتوى -->
+<div class="tool-card">
+<h2>✅ جاهزية المحتوى للنشر</h2>
+<textarea id="readyInput" rows="3" placeholder="اكتب المحتوى هنا"></textarea>
+<button onclick="readyCheck()">افحص الجاهزية</button>
+<div id="readyResult" class="result"></div>
+</div>
+
+</div>
+
+<script>
+// ====== بيانات ثابتة ======
+const badWords=[
+'لعين','حقير','غبي','قذر','قتل','اغتصاب','ضرب','تهديد',
+'إهانة','سحل','حرق','خطف','اعتداء'
+];
+
+function countBadWords(text){
+  return badWords.filter(w=>text.includes(w)).length;
+}
+
+function analyze(text){
+  const words=text.split(/\s+/).filter(Boolean).length;
+  const emojis=(text.match(/[\u{1F300}-\u{1F6FF}]/gu)||[]).length;
+  const questions=(text.match(/\?/g)||[]).length;
+  const hasCTA=/(اشترك|تابع|شارك|اكتب|قول|رأيك|علّق)/.test(text);
+  const bad=countBadWords(text);
+
+  return{words,emojis,questions,hasCTA,bad};
+}
+
+// ====== 1️⃣ تقييم الجودة ======
+function qualityCheck(){
+  const text=document.getElementById('qualityInput').value.trim();
+  const res=document.getElementById('qualityResult');
+  if(!text) return;
+
+  const d=analyze(text);
+  let score=0,notes=[];
+
+  if(d.words>=30 && d.words<=120){score+=25;notes.push('✔ طول مناسب');}
+  else notes.push('⚠ طول غير مثالي');
+
+  if(d.words>=10){score+=20;notes.push('✔ محتوى واضح');}
+  else notes.push('⚠ محتوى غير واضح');
+
+  if(d.questions>0||d.hasCTA){score+=25;notes.push('✔ فيه تفاعل');}
+  else notes.push('⚠ مفيش تفاعل');
+
+  if(d.emojis>=1&&d.emojis<=4){score+=10;notes.push('✔ إيموجي مناسب');}
+  else notes.push('⚠ الإيموجي غير مثالي');
+
+  if(d.bad===0){score+=20;notes.push('✔ لغة آمنة');}
+  else notes.push('❌ ألفاظ خطرة');
+
+  let level=
+    score>=80?'🔥 قوي جدًا':
+    score>=60?'⚡ متوسط':
+    '⚠ ضعيف';
+
+  res.style.display='block';
+  res.innerHTML=`
+  <b>النتيجة:</b> ${score}%<br>
+  <b>التقييم:</b> ${level}<br><br>
+  <b>التفاصيل:</b><br>– ${notes.join('<br>– ')}
+  `;
+}
+
+// ====== 2️⃣ قرار النشر ======
+function publishDecision(){
+  const text=document.getElementById('publishInput').value.trim();
+  const res=document.getElementById('publishResult');
+  if(!text) return;
+
+  const d=analyze(text);
+  let msg='';
+
+  if(d.bad>0)
+    msg='❌ لا تنشر: محتوى مخالف.';
+  else if(d.words<5)
+    msg='⚠ لا تنشر: قصير جدًا.';
+  else if(!d.hasCTA && d.questions===0)
+    msg='⚠ قابل للنشر لكن التفاعل ضعيف.';
+  else
+    msg='✅ مناسب للنشر.';
+
+  res.style.display='block';
+  res.innerHTML=msg;
+}
+
+// ====== 3️⃣ خطر الحظر ======
+function banRisk(){
+  const text=document.getElementById('banInput').value.trim();
+  const res=document.getElementById('banResult');
+  if(!text) return;
+
+  const d=analyze(text);
+  let risk=0;
+
+  if(d.bad>0) risk+=60;
+  if(text===text.toUpperCase()) risk+=20;
+  if(text.includes('!')) risk+=10;
+
+  let level=
+    risk>=70?'🛑 خطر عالي':
+    risk>=40?'⚠ خطر متوسط':
+    '✅ خطر منخفض';
+
+  res.style.display='block';
+  res.innerHTML=`نسبة الخطر: ${risk}%<br>التقييم: ${level}`;
+}
+
+// ====== 4️⃣ جاهزية المحتوى مع نصيحة التفاعل ======
+function readyCheck(){
+  const text=document.getElementById('readyInput').value.trim();
+  const res=document.getElementById('readyResult');
+  if(!text) return;
+
+  const d=analyze(text);
+  let ready=true,reasons=[];
+
+  if(d.words<20){ready=false;reasons.push('قصير جدًا');}
+  if(d.bad>0){ready=false;reasons.push('يحتوي على ألفاظ مخالفة');}
+  if(!d.hasCTA && d.questions===0){
+    ready=false;
+    reasons.push('محتاج إضافة سؤال أو دعوة للتفاعل لتحسين التفاعل');
+  }
+
+  res.style.display='block';
+  res.innerHTML= ready
+    ? '✅ المحتوى جاهز للنشر.'
+    : `⚠ المحتوى غير جاهز للنشر بسبب: ${reasons.join('، ')}`;
+}
+</script>
+<script type="module" src="chat-widget.js"></script>
+
+</body>
+</html>

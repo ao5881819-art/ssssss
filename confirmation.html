@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>ReachPro | تم الدفع</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+
+body {
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+    background: #0b0b0b;
+    color: #fff;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+h1 {
+    color: #3498db;
+    margin-bottom: 30px;
+}
+
+.summary, .status {
+    background: #111;
+    border: 1px solid rgba(52,152,219,0.4);
+    border-radius: 20px;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 500px;
+    text-align: right;
+}
+
+.status {
+    border: 2px solid #3498db;
+    color: #3498db;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+button {
+    margin-top: 30px;
+    padding: 16px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 35px;
+    border: none;
+    background: linear-gradient(135deg, #3498db, #1b6dbf);
+    cursor: pointer;
+    color: #fff;
+    transition: 0.3s;
+}
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(52,152,219,0.5);
+}
+</style>
+</head>
+
+<body>
+
+<h1>✅ تم استلام الدفع!</h1>
+
+<div class="summary" id="payment-summary">
+    <!-- ملخص الدفع سيتم تعبئته تلقائي -->
+</div>
+
+<div class="status">
+    حالة الطلب: قيد التنفيذ
+</div>
+
+<button onclick="goHome()">العودة للصفحة الرئيسية</button>
+
+<script>
+// جلب بيانات الطلب من localStorage
+const order = JSON.parse(localStorage.getItem("order"));
+if(order){
+    document.getElementById("payment-summary").innerHTML = `
+        <p>المنصة: <strong>${order.platform}</strong></p>
+        <p>الخدمة: <strong>${order.service}</strong></p>
+        <p>الكمية: <strong>${order.quantity}</strong></p>
+        <p>السعر: <strong>${order.price} جنيه</strong></p>
+        <p>تم الدفع على الرقم الرسمي: <strong>01119243605</strong></p>
+    `;
+}
+
+// زر العودة للصفحة الرئيسية
+function goHome(){
+    window.location.href = "index.html";
+}
+</script>
+<script type="module" src="chat-widget.js"></script>
+
+</body>
+</html>

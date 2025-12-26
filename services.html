@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>ReachPro | الخدمات</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    direction: rtl;
+    background: #0b0b0b;
+    color: #fff;
+}
+.wrapper {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 20px;
+    padding: 30px;
+}
+.main, .sidebar {
+    background: #111;
+    border: 1px solid rgba(52,152,219,.4);
+    border-radius: 18px;
+    padding: 30px;
+}
+h2, h3 {
+    color: #3498db;
+    margin-bottom: 20px;
+}
+select, input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    background: #0b0b0b;
+    border: 1px solid rgba(52,152,219,.5);
+    border-radius: 12px;
+    color: #fff;
+}
+.price-box {
+    background: #000;
+    border: 1px solid #3498db;
+    padding: 18px;
+    border-radius: 14px;
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg,#3498db,#1f6aa5);
+    border: none;
+    border-radius: 35px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(52,152,219,.35);
+}
+button:active {
+    transform: scale(.96);
+}
+.stat {
+    background: #000;
+    border: 1px solid #3498db;
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+@media(max-width:900px){
+    .wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="main">
+        <h2>طلب خدمة جديدة</h2>
+
+        <select id="platform">
+            <option value="">اختر المنصة</option>
+            <option value="facebook">فيسبوك</option>
+            <option value="instagram">إنستجرام</option>
+            <option value="tiktok">تيك توك</option>
+            <option value="youtube">يوتيوب</option>
+            <option value="twitter">تويتر (X)</option>
+            <option value="telegram">تيليجرام</option>
+            <option value="snapchat">سناب شات</option>
+            <option value="linkedin">لينكدإن</option>
+            <option value="kwai">كواي</option>
+            <option value="whatsapp">واتساب</option>
+        </select>
+
+        <select id="service">
+            <option value="">اختر الخدمة</option>
+        </select>
+
+        <input type="text" id="service-name" placeholder="اسم الخدمة" readonly>
+        <input type="number" id="quantity" placeholder="الكمية (مثال: 1000)" oninput="calcPrice()">
+        <input type="text" id="account-link" placeholder="رابط الحساب أو الصفحة">
+
+        <div class="price-box">
+            السعر الإجمالي: <strong><span id="price">0</span> جنيه</strong>
+        </div>
+
+        <button onclick="goToPayment()">🚀 تأكيد الطلب والانتقال للدفع</button>
+    </div>
+
+    <div class="sidebar">
+        <h3>معلومات الحساب</h3>
+        <div class="stat"><strong id="user-name">👤 مستخدم نشط</strong></div>
+        <div class="stat"><strong>📦 259,000+</strong><p>طلبات منفذة</p></div>
+        <div class="stat"><strong>🔥 طلبات فورية</strong></div>
+        <p style="text-align:center;opacity:.85">
+            جميع الخدمات آمنة 100% ولا نطلب كلمة المرور
+        </p>
+    </div>
+
+</div>
+
+<script>
+let selectedServicePrice = 0;
+
+const platformLinks = {
+    facebook: "facebook.com",
+    instagram: "instagram.com",
+    tiktok: "tiktok.com",
+    youtube: "youtube.com",
+    twitter: ["twitter.com","x.com"],
+    telegram: "t.me",
+    snapchat: "snapchat.com",
+    linkedin: "linkedin.com",
+    kwai: "kwai.com",
+    whatsapp: "wa.me"
+};
+
+const servicesData = {
+    facebook:[
+        {name:"متابعين عرب", price:55},
+        {name:"متابعين أجانب", price:38},
+        {name:"لايكات عرب", price:30},
+        {name:"لايكات أجانب", price:22},
+        {name:"مشاهدات فيديو", price:22},
+        {name:"تعليقات عرب", price:10}
+    ],
+    instagram:[
+        {name:"متابعين عرب", price:42},
+        {name:"متابعين أجانب", price:32},
+        {name:"لايكات عرب", price:28},
+        {name:"مشاهدات ريلز", price:25}
+    ],
+    tiktok:[
+        {name:"متابعين", price:35},
+        {name:"لايكات", price:22},
+        {name:"مشاهدات", price:18}
+    ],
+    youtube:[
+        {name:"مشتركين", price:60},
+        {name:"مشاهدات", price:22}
+    ],
+    twitter:[
+        {name:"متابعين", price:35},
+        {name:"ريتويت", price:25}
+    ],
+    telegram:[
+        {name:"مشتركين", price:32},
+        {name:"مشاهدات بوست", price:18}
+    ],
+    snapchat:[
+        {name:"مشاهدات", price:22}
+    ],
+    linkedin:[
+        {name:"متابعين", price:50}
+    ],
+    kwai:[
+        {name:"متابعين", price:30},
+        {name:"لايكات", price:22},
+        {name:"مشاهدات", price:18}
+    ],
+    whatsapp:[
+        {name:"مجموعات واتساب", price:25},
+        {name:"مشاهدات حالات", price:18},
+        {name:"رسائل جماعية", price:28}
+    ]
+};
+
+const platform = document.getElementById("platform");
+const service = document.getElementById("service");
+const serviceName = document.getElementById("service-name");
+const userNameEl = document.getElementById("user-name");
+
+const userData = JSON.parse(localStorage.getItem("user"));
+if (userData && userData.name) {
+    userNameEl.innerText = "👤 " + userData.name;
+}
+
+platform.addEventListener("change", () => {
+    service.innerHTML = '<option value="">اختر الخدمة</option>';
+    serviceName.value = "";
+    selectedServicePrice = 0;
+
+    servicesData[platform.value]?.forEach(s => {
+        const o = document.createElement("option");
+        o.value = s.name;
+        o.textContent = `${s.name} - ${s.price}ج / 1000`;
+        o.dataset.price = s.price;
+        service.appendChild(o);
+    });
+});
+
+service.addEventListener("change", () => {
+    serviceName.value = service.value;
+    selectedServicePrice = service.options[service.selectedIndex]?.dataset.price || 0;
+    calcPrice();
+});
+
+function calcPrice() {
+    const q = document.getElementById("quantity").value;
+    let total = 0;
+    if (q >= 100 && selectedServicePrice) {
+        total = (q / 1000) * selectedServicePrice;
+    }
+    document.getElementById("price").innerText = total.toFixed(2);
+}
+
+function validateLink(p, l) {
+    const r = platformLinks[p];
+    if (Array.isArray(r)) return r.some(x => l.includes(x));
+    return l.includes(r);
+}
+
+function goToPayment() {
+    const link = document.getElementById("account-link").value.trim();
+    if (!validateLink(platform.value, link)) {
+        alert("❌ من فضلك أدخل رابط صحيح يخص المنصة المختارة");
+        return;
+    }
+    localStorage.setItem("order", JSON.stringify({
+        platform: platform.value,
+        service: service.value,
+        quantity: document.getElementById("quantity").value,
+        price: document.getElementById("price").innerText,
+        link: link
+    }));
+    window.location.href = "payment.html";
+}
+</script>
+<script type="module" src="chat-widget.js"></script>
+
+</body>
+</html>

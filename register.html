@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReachPro | تسجيل الحساب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  background:#0b0b0b;
+  color:#3498db;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  direction:rtl;
+}
+.en{direction:ltr; display:inline-block;}
+.auth-box{
+  width:450px;
+  background:#111;
+  border-radius:20px;
+  padding:40px 35px;
+  box-shadow:0 0 40px rgba(52,152,219,.35);
+  animation:fadeIn .8s ease;
+}
+@keyframes fadeIn{from{opacity:0; transform:translateY(25px);}to{opacity:1; transform:translateY(0);}}
+.logo{display:flex;justify-content:center;align-items:center;gap:12px;color:#3498db;font-size:30px;font-weight:700;margin-bottom:15px;}
+.logo-icon{width:44px;height:44px;border-radius:50%;border:2px solid #3498db;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;background:#0b0b0b;}
+.logo-desc{text-align:center;display:block;font-size:14px;color:#ccc;margin-bottom:20px;}
+.switch{display:flex;background:#0b0b0b;border-radius:10px;overflow:hidden;margin-bottom:25px;}
+.switch button{flex:1;padding:12px;background:none;border:none;color:#aaa;font-size:15px;cursor:pointer;transition:.3s;}
+.switch button.active{background:#3498db;color:#fff;font-weight:600;}
+form{display:none;animation:fadeIn .6s ease;}
+form.active{display:block;}
+.input-group{position:relative;margin-bottom:20px;}
+input{width:100%;padding:13px 15px;border-radius:8px;border:none;outline:none;background:#0b0b0b;color:#fff;font-size:14px;}
+input::placeholder{color:#777;}
+.input-error{color:#ff6b6b;font-size:12px;margin-top:5px;display:none;}
+.submit-btn{width:100%;padding:14px;background:#3498db;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer;transition:.3s;}
+.submit-btn:hover{transform:scale(1.05);box-shadow:0 0 25px rgba(52,152,219,.7);}
+.alert{text-align:center;font-size:14px;margin-top:12px;padding:10px;border-radius:8px;display:none;}
+.alert.success{background:#143a1f;color:#6aff9c;}
+.alert.error{background:#3a1414;color:#ff6b6b;}
+</style>
+</head>
+<body>
+
+<div class="auth-box">
+
+  <!-- Logo -->
+  <div class="logo">
+    <div class="logo-icon">RP</div>
+    <span class="en">ReachPro</span>
+  </div>
+  <span class="logo-desc">Digital Marketing Agency</span>
+
+  <!-- Switch -->
+  <div class="switch">
+    <button id="loginBtn" class="active">تسجيل الدخول</button>
+    <button id="registerBtn">إنشاء حساب جديد</button>
+  </div>
+
+  <!-- Login Form -->
+  <form id="loginForm" class="active">
+    <div class="input-group">
+      <input type="email" id="loginEmail" placeholder="البريد الإلكتروني" required>
+      <div class="input-error" id="loginEmailError"></div>
+    </div>
+    <div class="input-group">
+      <input type="password" id="loginPass" placeholder="كلمة المرور" required>
+      <div class="input-error" id="loginPassError"></div>
+    </div>
+    <button class="submit-btn">تسجيل الدخول</button>
+  </form>
+
+  <!-- Register Form -->
+  <form id="registerForm">
+    <div class="input-group">
+      <input type="text" id="regUser" placeholder="اسم المستخدم" required>
+      <div class="input-error" id="regUserError"></div>
+    </div>
+    <div class="input-group">
+      <input type="email" id="regEmail" placeholder="البريد الإلكتروني" required>
+      <div class="input-error" id="regEmailError"></div>
+    </div>
+    <div class="input-group">
+      <input type="password" id="regPass" placeholder="كلمة المرور" required>
+      <div class="input-error" id="regPassError"></div>
+    </div>
+    <button class="submit-btn">إنشاء حساب</button>
+  </form>
+
+  <!-- Alerts -->
+  <div class="alert success" id="successMsg">✔ تم بنجاح!</div>
+  <div class="alert error" id="errorMsg"></div>
+
+</div>
+
+<!-- Firebase SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAnUnrNWY1mjti9Fql2NPqAF7MddnEA3y8",
+  authDomain: "reachpro-595ce.firebaseapp.com",
+  projectId: "reachpro-595ce",
+  storageBucket: "reachpro-595ce.appspot.com",
+  messagingSenderId: "322846534584",
+  appId: "1:322846534584:web:799236635fc894fc69fd4d",
+  measurementId: "G-WH6FDXLZ8Q"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth();
+const db = getFirestore();
+
+const loginBtn = document.getElementById('loginBtn');
+const registerBtn = document.getElementById('registerBtn');
+const loginForm = document.getElementById('loginForm');
+const registerForm = document.getElementById('registerForm');
+const successMsg = document.getElementById('successMsg');
+const errorMsg = document.getElementById('errorMsg');
+
+loginBtn.onclick = () => switchForm('login');
+registerBtn.onclick = () => switchForm('register');
+
+function switchForm(type){
+  successMsg.style.display = "none";
+  errorMsg.style.display = "none";
+  clearErrors();
+  if(type === 'login'){
+    loginBtn.classList.add('active');
+    registerBtn.classList.remove('active');
+    loginForm.classList.add('active');
+    registerForm.classList.remove('active');
+  }else{
+    registerBtn.classList.add('active');
+    loginBtn.classList.remove('active');
+    registerForm.classList.add('active');
+    loginForm.classList.remove('active');
+  }
+}
+
+function clearErrors(){
+  document.querySelectorAll('.input-error').forEach(e=>{
+    e.innerText="";
+    e.style.display="none";
+  });
+}
+
+// التحقق من الاسم وكلمة المرور
+function validUsername(name){ return /^[A-Za-z\u0600-\u06FF ]{3,20}$/.test(name); }
+function validPassword(pass){ return pass.length >= 6; }
+
+// تسجيل الحساب
+registerForm.addEventListener("submit", async e=>{
+  e.preventDefault();
+  clearErrors();
+  errorMsg.style.display="none";
+  
+  const username = regUser.value.trim();
+  const email = regEmail.value.trim();
+  const password = regPass.value.trim();
+  let valid = true;
+
+  if(!validUsername(username)){ 
+    regUserError.innerText="اسم المستخدم غير صالح. يجب أن يحتوي على 3 أحرف على الأقل ويمكن أن يشمل حروف عربية أو لاتينية."; 
+    regUserError.style.display="block"; 
+    valid=false; 
+  }
+  if(!regEmail.checkValidity()){ 
+    regEmailError.innerText="البريد الإلكتروني غير صالح. يجب أن يكون بالشكل الصحيح مثل example@domain.com."; 
+    regEmailError.style.display="block"; 
+    valid=false; 
+  }
+  if(!validPassword(password)){ 
+    regPassError.innerText="كلمة المرور ضعيفة. يجب أن تكون 6 أحرف على الأقل."; 
+    regPassError.style.display="block"; 
+    valid=false; 
+  }
+  if(!valid) return;
+
+  try{
+    const userCredential = await createUserWithEmailAndPassword(auth,email,password);
+    const uid = userCredential.user.uid;
+    await setDoc(doc(db,"users",uid), { username,email, createdAt: new Date() });
+    successMsg.innerText="✔ تم إنشاء الحساب بنجاح!";
+    successMsg.style.display="block";
+    setTimeout(()=>{ window.location.href="Choose-Services.html"; },1200);
+  }catch(err){
+    if(err.code === "auth/email-already-in-use"){
+      errorMsg.innerText="البريد الإلكتروني الذي أدخلته مستخدم مسبقًا. يرجى تسجيل الدخول أو استخدام بريد إلكتروني آخر صالح.";
+    } else if(err.code === "auth/invalid-email"){
+      errorMsg.innerText="البريد الإلكتروني غير صالح. تأكد من كتابته بالشكل الصحيح مثل example@domain.com.";
+    } else if(err.code === "auth/weak-password"){
+      errorMsg.innerText="كلمة المرور ضعيفة جدًا. يجب أن تحتوي على 6 أحرف على الأقل.";
+    } else {
+      errorMsg.innerText="حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى.";
+    }
+    errorMsg.style.display="block";
+  }
+});
+
+// تسجيل الدخول
+loginForm.addEventListener("submit", async e=>{
+  e.preventDefault();
+  clearErrors();
+  errorMsg.style.display="none";
+
+  const email = loginEmail.value.trim();
+  const password = loginPass.value.trim();
+  let valid = true;
+
+  if(!loginEmail.checkValidity()){ 
+    loginEmailError.innerText="البريد الإلكتروني غير صالح. يجب أن يكون بالشكل الصحيح مثل example@domain.com."; 
+    loginEmailError.style.display="block"; 
+    valid=false; 
+  }
+  if(!validPassword(password)){ 
+    loginPassError.innerText="كلمة المرور ضعيفة. يجب أن تكون 6 أحرف على الأقل."; 
+    loginPassError.style.display="block"; 
+    valid=false; 
+  }
+  if(!valid) return;
+
+  try{
+    const userCredential = await signInWithEmailAndPassword(auth,email,password);
+    successMsg.innerText="✔ تم تسجيل الدخول بنجاح!";
+    successMsg.style.display="block";
+    setTimeout(()=>{ window.location.href="Choose-Services.html"; },1200);
+  }catch(err){
+    if(err.code === "auth/user-not-found"){
+      errorMsg.innerText="البريد الإلكتروني غير موجود. يرجى إنشاء حساب جديد أولاً.";
+    } else if(err.code === "auth/wrong-password"){
+      errorMsg.innerText="كلمة المرور التي أدخلتها خاطئة. حاول مرة أخرى.";
+    } else if(err.code === "auth/invalid-email"){
+      errorMsg.innerText="البريد الإلكتروني غير صالح. تأكد من كتابته بالشكل الصحيح مثل example@domain.com.";
+    } else {
+      errorMsg.innerText="حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى.";
+    }
+    errorMsg.style.display="block";
+  }
+});
+</script>
+<script type="module" src="chat-widget.js"></script>
+
+</body>
+</html>

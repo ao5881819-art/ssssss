@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReachPro | بوابات الخدمات</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  background:#0b0b0b;
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+}
+header{
+  width:100%;
+  text-align:center;
+  padding:25px 0;
+}
+.logo{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  color:#3498db;
+  font-size:30px;
+  font-weight:700;
+}
+.logo-icon{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  border:2px solid #3498db;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  background:#000;
+}
+.logo-desc{
+  font-size:14px;
+  color:#ccc;
+  margin-top:5px;
+}
+#welcomeMsg{
+  color:#fff;
+  font-size:16px;
+  margin-top:10px;
+}
+#logoutBtn{
+  margin-top:10px;
+  padding:10px 20px;
+  background:#e74c3c;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+#logoutBtn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 15px rgba(231,76,60,.7);
+}
+
+/* بوابات الخدمات */
+.service-gates{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+  max-width:1000px;
+  width:90%;
+  margin-top:50px;
+}
+.gate{
+  background:#111;
+  padding:30px 20px;
+  border-radius:20px;
+  text-align:center;
+  transition:.4s;
+  cursor:pointer;
+}
+.gate:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 25px rgba(52,152,219,.7);
+}
+.gate h3{
+  font-size:22px;
+  color:#3498db;
+  margin-bottom:15px;
+}
+.gate p{
+  font-size:15px;
+  color:#ccc;
+  line-height:1.7;
+}
+.gate button{
+  margin-top:15px;
+  padding:12px 25px;
+  background:#3498db;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+.gate button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px rgba(52,152,219,.7);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">RP</div>
+    <span>ReachPro</span>
+  </div>
+  <div class="logo-desc">Digital Marketing Agency</div>
+  <div id="welcomeMsg"></div>
+  <button id="logoutBtn" onclick="logout()">تسجيل الخروج</button>
+</header>
+
+<section class="service-gates">
+  <div class="gate">
+    <h3>بوابة التفاعل والمتابعين</h3>
+    <p>زيادة المتابعين، الإعجابات، المشاهدات، التعليقات لتعزيز حضورك الرقمي.</p>
+    <button onclick="goToService('services.html')">اختر هذه الخدمة</button>
+  </div>
+  <div class="gate">
+    <h3>بوابة التحليلات والتقارير</h3>
+    <p>تحليلات دقيقة لأداء الحسابات، تقارير عن التفاعل والمحتوى، وتوصيات احترافية.</p>
+    <button onclick="goToService('smart-tools.html')">اختر هذه الخدمة</button>
+  </div>
+</section>
+
+<script>
+const user = JSON.parse(localStorage.getItem("user"));
+if(user && user.name){
+  document.getElementById("welcomeMsg").innerText = `مرحباً، ${user.name} 👋`;
+}
+
+function goToService(page){
+  window.location.href = page;
+}
+
+function logout(){
+  localStorage.removeItem("user");
+  window.location.href = "index.html"; // الصفحة الريسية
+}
+</script>
+<script type="module" src="chat-widget.js"></script>
+
+</body>
+</html>

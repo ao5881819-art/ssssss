@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>ReachPro | أدوات تحليل وتقييم المحتوى</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  background:#000;
+  color:#3498db;
+  direction:rtl;
+  overflow-x:hidden;
+}
+/* ================= Header ================= */
+header{
+  background:#000;
+  padding:15px 40px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  color:#3498db;
+  font-size:28px;
+  font-weight:700;
+}
+.logo-icon{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  border:2px solid #3498db;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+  font-weight:700;
+  background:#000;
+  box-shadow:0 0 8px rgba(52,152,219,0.7);
+}
+.en{
+  direction:ltr;
+  display:inline-block;
+  font-size:16px;
+  color:#ccc;
+}
+/* ================= Hero ================= */
+.hero{
+  text-align:center;
+  padding:120px 20px 100px;
+  animation:fadeUp 1.2s ease;
+}
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(30px)}
+  to{opacity:1; transform:translateY(0)}
+}
+.hero h1{
+  font-size:44px;
+  color:#3498db;
+  margin-bottom:15px;
+}
+.hero p{
+  max-width:900px;
+  margin:auto;
+  line-height:1.9;
+  color:#ccc;
+  font-size:18px;
+}
+.hero button{
+  margin-top:30px;
+  padding:16px 55px;
+  background:#3498db;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  font-size:18px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.4s;
+}
+.hero button:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 35px rgba(52,152,219,.7);
+}
+/* ================= Sections ================= */
+.section{
+  padding:60px 20px;
+  max-width:1200px;
+  margin:auto;
+}
+.section h2{
+  text-align:center;
+  font-size:36px;
+  color:#3498db;
+  margin-bottom:25px;
+}
+.section .desc{
+  text-align:center;
+  max-width:900px;
+  margin:auto;
+  color:#ccc;
+  line-height:1.9;
+  font-size:17px;
+}
+/* ================= Cards ================= */
+.cards{
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+.card{
+  background:#111;
+  padding:28px 20px;
+  border-radius:20px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  transition:.5s;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  top:-100%;
+  left:0;
+  width:100%;
+  height:100%;
+  background:linear-gradient(180deg,transparent,#3498db,transparent);
+  transition:.6s;
+}
+.card:hover::before{top:100%}
+.card:hover{
+  transform:translateY(-14px);
+  box-shadow:0 0 40px rgba(52,152,219,.7);
+}
+.card h3{
+  color:#3498db;
+  font-size:22px;
+  margin-bottom:12px;
+}
+.card p{
+  color:#ccc;
+  line-height:1.8;
+  font-size:15px;
+}
+/* ================= Stats ================= */
+.stats{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:25px;
+  margin-top:30px;
+}
+.stat-card{
+  background:#111;
+  padding:20px 25px;
+  border-radius:15px;
+  text-align:center;
+  width:220px;
+  box-shadow:0 0 15px rgba(52,152,219,.3);
+}
+.stat-card h3{
+  color:#3498db;
+  font-size:22px;
+  margin-bottom:10px;
+}
+.stat-card p{
+  color:#ccc;
+  font-size:16px;
+}
+/* ================= Reviews ================= */
+.reviews{
+  margin-top:50px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+.review-card{
+  background:#111;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 0 15px rgba(52,152,219,.3);
+  color:#ccc;
+}
+.review-card h4{
+  color:#3498db;
+  margin-bottom:8px;
+}
+.review-card p{
+  font-size:14px;
+  line-height:1.6;
+}
+/* ================= Counters ================= */
+.counter{
+  font-size:32px;
+  font-weight:700;
+  color:#3498db;
+}
+/* ================= Footer ================= */
+footer{
+  background:#000;
+  padding:40px;
+  text-align:center;
+  color:#aaa;
+  font-size:14px;
+}
+
+/* ===== Snow Background Effect ===== */
+#snow-bg{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+
+/* ===== Logo with rotating icons ===== */
+#logo-circle-container{
+  position:fixed;
+  top:20px;
+  left:20px;
+  width:100px;
+  height:100px;
+  z-index:200;
+}
+#logo-circle-container .logo-center{
+  position:absolute;
+  width:50px;
+  height:50px;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  color:#3498db;
+  font-weight:700;
+  font-size:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.rotating-icon{
+  position:absolute;
+  width:30px;
+  height:30px;
+  top:50%;
+  left:50%;
+  transform-origin: -40px 0px;
+  animation:rotate 20s linear infinite;
+}
+.rotating-icon img{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+}
+@keyframes rotate{
+  0% { transform:rotate(0deg) translateX(40px) rotate(0deg);}
+  100% { transform:rotate(360deg) translateX(40px) rotate(-360deg);}
+}
+</style>
+</head>
+<body>
+
+<!-- Snow Background -->
+<div id="snow-bg"></div>
+
+<!-- Logo with rotating icons -->
+<div id="logo-circle-container">
+  <div class="logo-center">RP</div>
+  <div class="rotating-icon" style="animation-delay:0s;"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook"></div>
+  <div class="rotating-icon" style="animation-delay:1s;"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram"></div>
+  <div class="rotating-icon" style="animation-delay:2s;"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/twitter.svg" alt="Twitter"></div>
+  <div class="rotating-icon" style="animation-delay:3s;"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="WhatsApp"></div>
+  <div class="rotating-icon" style="animation-delay:4s;"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/telegram.svg" alt="Telegram"></div>
+  <div class="rotating-icon" style="animation-delay:5s;"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/tiktok.svg" alt="TikTok"></div>
+</div>
+
+<!-- ================= Header ================= -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">RP</div>
+    <span class="en">ReachPro</span>
+  </div>
+  <span class="en">Digital Marketing Agency</span>
+</header>
+
+<!-- ================= Hero ================= -->
+<section class="hero">
+  <h1>خدمات احترافية للسوشيال ميديا مع <span class="en">ReachPro</span></h1>
+  <p>نقدم حلولًا متكاملة لزيادة المتابعين، الإعجابات، المشاهدات، والتعليقات لجميع منصات التواصل الاجتماعي، بأسلوب احترافي يعزز التفاعل الحقيقي ويقوي حضورك الرقمي.</p>
+  <button onclick="location.href='register.html'">ابدأ الآن</button>
+</section>
+
+<!-- ================= Stats ================= -->
+<section class="section">
+  <h2>أرقام وإحصائيات اليوم</h2>
+  <div class="stats">
+    <div class="stat-card"><h3>طلبات مكتملة اليوم</h3><p>38,920</p></div>
+    <div class="stat-card"><h3>الحسابات الجديدة اليوم</h3><p>12,480</p></div>
+    <div class="stat-card"><h3>المسجلين على الموقع</h3><p>245,870</p></div>
+    <div class="stat-card"><h3>تقييم الموقع</h3><p>4.9 / 5</p></div>
+  </div>
+</section>
+
+<!-- ================= Services ================= -->
+<section class="section">
+  <h2>الخدمات التي نقدمها</h2>
+  <div class="cards">
+    <div class="card"><h3>زيادة المتابعين</h3><p>رفع عدد المتابعين لحساباتك على مختلف المنصات بشكل منظم يعزز الثقة والمصداقية.</p></div>
+    <div class="card"><h3>زيادة الإعجابات</h3><p>تحسين معدل التفاعل على المنشورات وزيادة الإعجابات بشكل متوازن واحترافي.</p></div>
+    <div class="card"><h3>زيادة المشاهدات</h3><p>دعم الفيديوهات والقصص بمشاهدات عالية ترفع من وصول المحتوى وانتشاره.</p></div>
+    <div class="card"><h3>التعليقات والتفاعل</h3><p>تعزيز التفاعل من خلال تعليقات تزيد من قوة الحساب وجاذبيته.</p></div>
+    <div class="card"><h3>تحليل جودة المحتوى</h3><p>تقييم النصوص والكابشنات لمعرفة جاهزيتها للنشر والتفاعل المتوقع.</p></div>
+    <div class="card"><h3>مؤشر خطر الحظر</h3><p>تعرّف إذا كان محتواك قد يواجه خطر الحظر أو تصنيفه كمحتوى C قبل النشر.</p></div>
+    <div class="card"><h3>قرار النشر</h3><p>نظام ذكي يقدم نصائح دقيقة حول ما إذا كان المحتوى مناسب للنشر أو يحتاج تعديل.</p></div>
+    <div class="card"><h3>جاهزية المنشور</h3><p>قياس شامل لمدى جاهزية المنشورات الخاصة بك مع نصائح لتحسين التفاعل.</p></div>
+  </div>
+</section>
+
+<!-- ================= Reviews ================= -->
+<section class="section">
+  <h2>آراء العملاء</h2>
+  <div class="reviews">
+    <div class="review-card"><h4>أحمد س.</h4><p>خدمات رائعة جداً، التفاعل على حسابي زاد بشكل كبير. أنصح الجميع بتجربة ReachPro!</p></div>
+    <div class="review-card"><h4>ليلى م.</h4><p>التحليلات دقيقة جداً وساعدتني أعرف أفضل وقت للنشر. سعيد جدًا بالنتائج.</p></div>
+    <div class="review-card"><h4>محمد ع.</h4><p>منصة ممتازة وسهلة الاستخدام، كل الأدوات موجودة وكلها عملية.</p></div>
+    <div class="review-card"><h4>سارة ف.</h4><p>الاستجابة سريعة والخدمات مفيدة، الموقع أعطاني بيانات دقيقة حول حسابي.</p></div>
+    <div class="review-card"><h4>نور ط.</h4><p>المنصة ساعدتني أرفع مستوى المحتوى وزاد التفاعل على منشوراتي بشكل واضح.</p></div>
+    <div class="review-card"><h4>ياسر ك.</h4><p>خدمات احترافية وسهلة، أرى الفرق الكبير بعد استخدام ReachPro.</p></div>
+    <div class="review-card"><h4>مها ن.</h4><p>أدوات تحليل المحتوى كانت دقيقة جدًا وساعدتني أخطط لمنشوراتي المستقبلية.</p></div>
+    <div class="review-card"><h4>رامي ح.</h4><p>موقع ممتاز يعطي بيانات واقعية، أنصح كل من يريد تحسين حساباته الاجتماعية.</p></div>
+  </div>
+</section>
+
+<!-- ================= Counters ================= -->
+<section class="section">
+  <div class="cards">
+    <div class="card"><div class="counter" data-target="38920">0</div><p>طلبات مكتملة</p></div>
+    <div class="card"><div class="counter" data-target="12480">0</div><p>عملاء سعداء</p></div>
+    <div class="card"><div class="counter" data-target="245870">0</div><p>المسجلين على الموقع</p></div>
+    <div class="card"><div class="counter" data-target="27">0</div><p>دول نخدمها</p></div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="hero">
+  <h1>ابدأ رحلتك الرقمية الآن</h1>
+  <p>انضم إلى آلاف العملاء الذين اختاروا <span class="en">ReachPro</span> كشريك موثوق لخدمات السوشيال ميديا.</p>
+  <button onclick="location.href='register.html'">ابدأ الآن</button>
+</section>
+
+<!-- ================= Footer ================= -->
+<footer>
+  © 2025 <span class="en">ReachPro</span> – جميع الحقوق محفوظة
+</footer>
+
+<script>
+const counters = document.querySelectorAll('.counter');
+counters.forEach(counter => {
+  const target = +counter.getAttribute('data-target');
+  let count = 0;
+  const speed = target / 120;
+  const update = () => {
+    count += speed;
+    if(count < target){ counter.innerText = Math.ceil(count); requestAnimationFrame(update); }
+    else{ counter.innerText = target; }
+  };
+  update();
+});
+</script>
+
+<!-- Snow Effect Script -->
+<script>
+(function(){
+  const snowContainer = document.getElementById("snow-bg");
+  function createSnow(){
+    const snow = document.createElement("span");
+    snow.innerHTML = "❄";
+    snow.style.position = "absolute";
+    snow.style.left = Math.random() * window.innerWidth + "px";
+    snow.style.top = "-20px";
+    snow.style.fontSize = Math.random() * 18 + 10 + "px";
+    snow.style.opacity = Math.random();
+    snow.style.color = "#fff";
+    snow.style.animation = "snowFall linear " + (Math.random()*5+6) + "s";
+    snowContainer.appendChild(snow);
+    setTimeout(()=>snow.remove(),12000);
+  }
+  setInterval(createSnow,250);
+  const style = document.createElement("style");
+  style.innerHTML = `@keyframes snowFall { to { transform: translateY(110vh); } }`;
+  document.head.appendChild(style);
+})();
+</script>
+<script type="module" src="chat-widget.js"></script>
+
+</body>
+</html>
